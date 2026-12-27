@@ -171,6 +171,23 @@ func TestParseStatusLog_IPv6Real(t *testing.T) {
 }
 
 // ---------------------------------------------------------------------------
+// ParseStatusLog — IPv6-only virtual address
+// ---------------------------------------------------------------------------
+
+func TestParseStatusLog_V3IPv6OnlyVirtual(t *testing.T) {
+	clients, err := ParseStatusLog(testdata("v3-ipv6.log"))
+	if err != nil {
+		t.Fatalf("ParseStatusLog: %v", err)
+	}
+	if len(clients) != 1 {
+		t.Fatalf("expected 1 client, got %d: %+v", len(clients), clients)
+	}
+	if got := clients[0].VirtualIP; got != "fd00:abcd::2" {
+		t.Fatalf("VirtualIP: want %q, got %q", "fd00:abcd::2", got)
+	}
+}
+
+// ---------------------------------------------------------------------------
 // parseConnectedSince — table test
 // ---------------------------------------------------------------------------
 
