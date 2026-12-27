@@ -169,7 +169,11 @@ func parseV3ClientLine(line string) *StatusClient {
 	}
 	c := &StatusClient{CommonName: fields[1]}
 	c.RealIP, c.RealPort = splitHostPort(fields[2])
+	// OpenVPN v3 emits the IPv4 virtual address before the IPv6 one. When an IPv6-only tunnel is in use, the IPv4 field is empty, so fall back to the IPv6 address.
 	c.VirtualIP = fields[3]
+	if strings.TrimSpace(c.VirtualIP) == "" && len(fields) > 4 {
+		c.VirtualIP = fields[4]
+	}
 	c.BytesReceived, _ = strconv.ParseInt(strings.TrimSpace(fields[5]), 10, 64)
 	c.BytesSent, _ = strconv.ParseInt(strings.TrimSpace(fields[6]), 10, 64)
 	if ts, err := strconv.ParseInt(strings.TrimSpace(fields[8]), 10, 64); err == nil && ts > 0 {

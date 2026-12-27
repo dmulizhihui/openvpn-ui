@@ -1,0 +1,6 @@
+TITLE,OpenVPN 2.6.0 x86_64-pc-linux-gnu
+TIME,2026-06-20 12:00:00,1750420000
+HEADER,CLIENT_LIST,Common Name,Real Address,Virtual Address,Virtual IPv6 Address,Bytes Received,Bytes Sent,Connected Since,Connected Since (time_t),Username,Client ID,Peer ID,Data Channel Cipher
+CLIENT_LIST,erin,172.16.0.2:60001,,fd00:abcd::2,4096,8192,2026-06-20 10:00:00,1750413600,erin,4,4,AES-256-GCM
+GLOBAL_STATS,Max bcast/mcast queue length,0
+END
